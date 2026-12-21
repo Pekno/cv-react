@@ -65,6 +65,8 @@ export default defineConfig(({ mode }) => {
         "@hooks": resolve(__dirname, "./src/hooks"),
         "@decorators": resolve(__dirname, "./src/decorators"),
         "@app-types": resolve(__dirname, "./src/types"),
+        // Points at the example data in demo mode, so a fresh clone runs without profile-data.ts
+        "@profile-data": activeProfilePath,
       },
     },
     build: {

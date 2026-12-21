@@ -1,15 +1,11 @@
 import { use } from "react";
-import realProfileData from "../data/profile-data";
-import exampleProfileData from "../data/profile-data.example";
+import profileData from "@profile-data";
 import { ProfileData } from "../types/profile-data.types";
 
 // Declare the global variable for TypeScript
 declare const __USE_EXAMPLE_DATA__: boolean;
 
-// Access build-time flag to choose between example and real data
-// This flag is set in vite.config.ts based on the build mode
-// Run with `npm run dev --mode=demo` to use example data
-const profileData = __USE_EXAMPLE_DATA__ ? exampleProfileData : realProfileData;
+// "@profile-data" resolves to the example or real data file (see vite.config.ts)
 const profileDataPromise = Promise.resolve(profileData);
 
 /**

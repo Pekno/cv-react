@@ -28,6 +28,7 @@
       "@hooks/*": ["src/hooks/*"],
       "@decorators/*": ["src/decorators/*"],
       "@app-types/*": ["src/types/*"],
+      "@profile-data": ["src/data/profile-data.example.ts"],
     },
     "noUnusedLocals": true,
     "noUnusedParameters": true,

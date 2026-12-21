@@ -1,13 +1,10 @@
 import i18n, { ResourceKey } from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
-import realProfileData from "../data/profile-data";
-import exampleProfileData from "../data/profile-data.example";
+import profileData from "@profile-data";
 
 // Declare the global variable for TypeScript
 declare const __USE_EXAMPLE_DATA__: boolean;
-
-const profileData = __USE_EXAMPLE_DATA__ ? exampleProfileData : realProfileData;
 
 // Dynamic import of all locale files
 const localeModules = import.meta.glob("./locales/*.{ts,js,json}", {
