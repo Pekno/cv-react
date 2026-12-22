@@ -1,98 +1,86 @@
+/*
+ * Design tokens — single source of truth.
+ * Light values in :root, dark overrides in the block at the bottom.
+ * Component CSS Modules may use light-dark() (postcss-preset-mantine compiles it per selector).
+ * Brand shades come from Mantine (--mantine-color-brand-*), generated from profile primaryColor.
+ */
 :root {
-  /* Spacing system */
-  --space-xs: 0.25rem;  /* 4px */
-  --space-sm: 0.5rem;   /* 8px */
-  --space-md: 1rem;     /* 16px */
-  --space-lg: 1.5rem;   /* 24px */
-  --space-xl: 2rem;     /* 32px */
-  --space-2xl: 2.5rem;  /* 40px */
-  --space-3xl: 3rem;    /* 48px */
-  
-  /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
-  --transition-slow: 350ms ease;
-  
-  /* Border radius */
-  --radius-sm: 0.125rem; /* 2px */
-  --radius-md: 0.25rem;  /* 4px */
-  --radius-lg: 0.5rem;   /* 8px */
-  --radius-xl: 1rem;     /* 16px */
-  
-  /* Z-index layers */
-  --z-base: 1;
-  --z-dropdown: 1000;
-  --z-sticky: 1100;
-  --z-fixed: 1200;
-  --z-modal: 1300;
-  --z-popover: 1400;
-  --z-tooltip: 1500;
-  
-  /* Breakpoints */
-  --breakpoint-xs: 36em;  /* 576px */
-  --breakpoint-sm: 48em;  /* 768px */
-  --breakpoint-md: 62em;  /* 992px */
-  --breakpoint-lg: 75em;  /* 1200px */
-  --breakpoint-xl: 88em;  /* 1408px */
-  
-  /* Font sizes */
-  --font-size-xs: 0.75rem;   /* 12px */
-  --font-size-sm: 0.875rem;  /* 14px */
-  --font-size-md: 1rem;      /* 16px */
-  --font-size-lg: 1.125rem;  /* 18px */
-  --font-size-xl: 1.25rem;   /* 20px */
-  --font-size-2xl: 1.5rem;   /* 24px */
-  --font-size-3xl: 1.875rem; /* 30px */
-  --font-size-4xl: 2.25rem;  /* 36px */
-  
-  /* Font weights */
-  --font-weight-normal: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  
-  /* Line heights */
-  --line-height-tight: 1.25;
-  --line-height-normal: 1.5;
-  --line-height-loose: 1.75;
-  
-  --text-primary: #333;
-  --text-secondary: #666;
-  
-  --bg-primary: #fff;
-  --bg-secondary: #f8f9fa;
-  --bg-tertiary: #f0f2f5;
-  
-  --border-color: #e0e0e0;
-  
-  /* Box shadows for light mode */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  color-scheme: light dark;
+
+  /* Typography */
+  --font-display: 'Figtree Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* Surfaces */
+  --bg-page: #f6f6f3;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f0f0ec;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+
+  /* Text */
+  --text-strong: #0b0b0c;
+  --text-body: #3a3b3f;
+  --text-muted: #6b6d74;
+
+  /* Solid buttons (CV download…): ink on paper in light mode, a dimmed light grey in dark mode */
+  --solid-bg: var(--text-strong);
+  --solid-fg: var(--bg-page);
+
+  /* Lines */
+  --line: rgba(10, 10, 12, 0.09);
+  --line-strong: rgba(10, 10, 12, 0.16);
+
+  /* Brand helpers */
+  --brand: var(--mantine-color-brand-6);
+  --brand-strong: var(--mantine-color-brand-8);
+  --brand-soft: color-mix(in srgb, var(--brand) 14%, transparent);
+  --brand-glow: color-mix(in srgb, var(--brand) 35%, transparent);
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-section: clamp(2.5rem, 5vw, 4rem);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(16, 16, 20, 0.06);
+  --shadow-md: 0 1px 2px rgba(16, 16, 20, 0.04), 0 8px 24px -8px rgba(16, 16, 20, 0.12);
+  --shadow-lg: 0 2px 4px rgba(16, 16, 20, 0.04), 0 24px 48px -16px rgba(16, 16, 20, 0.18);
+  --grain-opacity: 0.035;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 320ms;
+
+  --header-offset: 96px;
 }
 
-/* Dark mode color variables */
-[data-color-scheme="dark"],
-[data-mantine-color-scheme="dark"] {
-  --text-color: #e0e0e0;
-  --text-primary: #e0e0e0;
-  --text-secondary: #a0a0a0;
-  
-  --bg-primary: #1a1b1e;
-  --bg-secondary: #25262b;
-  --bg-tertiary: #2c2e33;
-  
-  --border-color: #373a40;
-  
-  /* Box shadows for dark mode (softer) */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
-}
-
-/* Transition for smooth theme switching */
-html, body {
-  transition: background-color var(--transition-normal),
-              color var(--transition-normal),
-              border-color var(--transition-normal);
+/* Dark scheme (Mantine sets this attribute on <html>) */
+:root[data-mantine-color-scheme='dark'] {
+  --bg-page: #0a0a0b;
+  --bg-surface: #121214;
+  --bg-surface-2: #18181b;
+  --bg-glass: rgba(18, 18, 20, 0.66);
+  --text-strong: #f4f4f5;
+  --text-body: #c9cad0;
+  --text-muted: #8b8d95;
+  --solid-bg: #d0d0d4;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --brand-strong: var(--mantine-color-brand-4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+  --grain-opacity: 0.05;
 }

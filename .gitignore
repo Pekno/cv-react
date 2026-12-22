@@ -53,3 +53,4 @@ codemcp.toml
 # Ignore actual translation files but keep examples
 /src/i18n/locales/*
 !/src/i18n/locales/*.example.ts
+tsconfig.tsbuildinfo

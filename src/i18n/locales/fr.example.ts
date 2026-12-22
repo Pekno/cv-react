@@ -27,6 +27,7 @@ const fr: Translations = {
     skills: "Compétences",
     education: "Formation & Langues",
     experiences: "Expériences",
+    initiatives: "Initiatives IA",
     projects: "Projets",
     hobbies: "Loisirs",
   },
@@ -34,6 +35,7 @@ const fr: Translations = {
     about: {
       jobTitle: "Ingénieur Logiciel",
       jobTitleHighlight: "Full Stack",
+      tagline: "Je construis des produits fiables de bout en bout — du schéma de base de données à l’interface au pixel près.",
       experienceYears: "ANS D'",
       experienceLabel: "EXPÉRIENCE",
       summary:
@@ -41,6 +43,7 @@ const fr: Translations = {
       downloadResume: "Télécharger le Curriculum Vitae",
       stackFocusLabel: "Stack Ciblé",
       locationLabel: "Localisation",
+      workMode: "Télétravail",
       availabilityLabel: "Disponibilité",
       openForCollaboration: "Ouvert à la Collaboration",
     },
@@ -192,9 +195,17 @@ const fr: Translations = {
       },
     },
     experiences: {
+      showMore: "Voir plus",
+      showLess: "Voir moins",
+      workModes: { remote: "Télétravail", onsite: "Sur site" },
       companies: {
         TechInnovate: {
           jobTitle: "Développeur Full Stack Senior",
+          highlights: [
+            "Direction d'une équipe de 5 développeurs sur une plateforme SaaS d'ERP",
+            "Opérations client 40 % plus efficaces",
+            "Cycle de release ramené de plusieurs semaines à quelques jours grâce au CI/CD",
+          ],
           contexts: [
             "Direction d'une équipe de 5 développeurs dans la création d'une plateforme SaaS basée sur le cloud pour la planification des ressources d'entreprise, résultant en une augmentation de 40% de l'efficacité des opérations client",
             "Conception et implémentation d'une infrastructure de microservices utilisant Node.js, Express et MongoDB avec conteneurisation via Docker et orchestration avec Kubernetes",
@@ -223,15 +234,33 @@ const fr: Translations = {
         },
       },
     },
+    initiatives: {
+      intro: "Des travaux sur l'IA lancés de ma propre initiative, en dehors de ma fiche de poste.",
+      actions: { github: "Voir sur GitHub", npm: "Voir sur npm" },
+      items: {
+        mcpServer: {
+          kind: "Open source",
+          title: "Serveur MCP pour la revue de code",
+          desc: "Un serveur Model Context Protocol qui donne aux assistants IA le contexte d'une pull request, publié sur npm.",
+        },
+        reviewGuidelines: {
+          kind: "Interne",
+          title: "Règles de revue de code par l'IA",
+          desc: "Règles de revue et prompts pour assistants IA, adoptés par plusieurs équipes produit.",
+        },
+      },
+    },
     projects: {
       intro:
         "Au-delà de mon travail professionnel, j'aime développer des projets personnels qui me permettent d'explorer de nouvelles technologies et de résoudre des problèmes intéressants. Voici quelques points forts de mon portfolio :",
       items: {
         healthTracker: {
+          category: "Application mobile",
           title: "Suivi de Santé & Fitness",
           desc: "Une application web mobile-first pour suivre les entraînements, la nutrition et les mesures de santé. Construite avec React Native, Express.js et MongoDB. Les fonctionnalités incluent des plans d'entraînement personnalisables, une analyse nutritionnelle et une visualisation des progrès.",
         },
         cryptoDashboard: {
+          category: "Application web",
           title: "Tableau de Bord Cryptomonnaie",
           desc: "Tableau de bord de surveillance de cryptomonnaie en temps réel avec suivi de portefeuille, alertes de prix et analyse de données historiques. Utilise React, Node.js et s'intègre avec plusieurs APIs de cryptomonnaie.",
         },
@@ -258,6 +287,12 @@ const fr: Translations = {
         sourceCodeHere: "Voir le code source",
         dockerHub: "Voir sur Docker Hub",
       },
+      status: {
+        active: "Actif",
+        archived: "Archivé",
+      },
+      showMore: "Voir les {{count}} autres projets",
+      showLess: "Voir moins de projets",
     },
     hobbies: {
       subtitle:

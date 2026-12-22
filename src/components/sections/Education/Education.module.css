@@ -1,280 +1,169 @@
-/* =============================================
-   Education Section — Stitch Design
-   ============================================= */
-
-/* --- Layout --- */
-.columnsGrid {
+.columns {
   display: grid;
-  grid-template-columns: 60fr 40fr;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
 }
 
-@media (max-width: 768px) {
-  .columnsGrid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .headingRow {
-    margin-bottom: 1.75rem;
-  }
-}
-
-/* --- Studies Column --- */
-.studiesColumn {
-  display: flex;
-  flex-direction: column;
-}
-
-.columnHeader {
+.columnTitle {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1.75rem;
-}
-
-.columnHeaderIcon {
-  color: var(--mantine-color-brand-filled);
-  flex-shrink: 0;
-}
-
-.columnHeaderTitle {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-1));
-  margin: 0;
-}
-
-/* --- Timeline --- */
-.timeline {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-/* The dashed vertical line */
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 4.5rem; /* year col width (3rem) + gap (0.5rem) + half icon width (0.75rem) */
-  top: 1.25rem;
-  bottom: 1.25rem;
-  width: 2px;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    var(--mantine-color-brand-filled) 0px,
-    var(--mantine-color-brand-filled) 6px,
-    transparent 6px,
-    transparent 12px
-  );
-  opacity: 0.35;
-  z-index: 0;
-}
-
-.timelineEntry {
-  display: grid;
-  grid-template-columns: 3rem 1.5rem 1fr;
-  gap: 0 0.75rem;
-  align-items: flex-start;
-  padding-bottom: 1.5rem;
-  position: relative;
-}
-
-.timelineEntry:last-child {
-  padding-bottom: 0;
-}
-
-/* Year label */
-.entryYear {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-5));
-  padding-top: 0.85rem;
-  text-align: right;
-  letter-spacing: 0.03em;
-  line-height: 1;
-}
-
-/* Circle icon */
-.entryIcon {
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
-  background-color: var(--mantine-color-brand-filled);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 0.65rem;
-  z-index: 1;
-  position: relative;
-  box-shadow: 0 0 0 3px light-dark(
-    color-mix(in srgb, var(--mantine-color-brand-filled) 18%, white),
-    color-mix(in srgb, var(--mantine-color-brand-filled) 20%, black)
-  );
-}
-
-.entryIconSvg {
-  width: 0.75rem;
-  height: 0.75rem;
-  color: #fff;
-  flex-shrink: 0;
-}
-
-/* Entry card */
-.entryCard {
-  background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
-  border: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-  cursor: default;
-}
-
-.entryCard:hover {
-  box-shadow: 0 4px 16px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35));
-  transform: translateY(-1px);
-}
-
-.entryTitle {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
-  margin: 0 0 0.2rem;
-  line-height: 1.3;
-}
-
-.entryInstitution {
-  font-size: 0.8rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 500;
-  color: var(--mantine-color-brand-filled);
-  margin: 0 0 0.35rem;
-  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
-.entryDescription {
-  font-size: 0.78rem;
-  color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
-  margin: 0;
-  line-height: 1.5;
+.columnTitle svg {
+  color: var(--brand-strong);
 }
 
-/* --- Languages Column --- */
-.languagesCard {
-  border: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
-  border-radius: 0.75rem;
-  padding: 1.5rem;
-  background-color: light-dark(#ffffff, var(--mantine-color-dark-7));
-}
+/* ── Studies ──────────────────────────────────────────── */
 
-.languagesList {
+.studies {
   display: flex;
   flex-direction: column;
+}
+
+.study {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
   gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
 }
 
-.languageItem {
+.study:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.year {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--brand-strong);
+}
+
+.studyTitle {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-strong);
+}
+
+.institution {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.description {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+/* ── Languages ────────────────────────────────────────── */
+
+.languagesPanel {
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+}
+
+.languages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 1.4rem;
 }
 
-.languageTopRow {
+.languageRow {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 
 .languageName {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-0));
-  margin: 0;
-  line-height: 1;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-strong);
 }
 
-.languageMastery {
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-gray-6));
-  margin: 0;
-  line-height: 1;
+.level {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
 }
 
-.languagePercentage {
-  font-size: 1rem;
-  font-weight: 900;
-  color: var(--mantine-color-brand-filled);
-  letter-spacing: -0.02em;
-  line-height: 1;
-  white-space: nowrap;
+.mastery {
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
-/* Segmented bar */
-.segmentedBar {
+.bar {
+  margin-top: 0.65rem;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-2);
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--mantine-color-brand-4), var(--brand));
+  transform-origin: left;
+}
+
+.cefr {
   display: flex;
-  gap: 3px;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.cefr svg {
+  flex-shrink: 0;
   margin-top: 0.15rem;
 }
 
-.segment {
-  flex: 1;
-  height: 6px;
-  border-radius: 999px;
-  transition: background-color 0.3s ease;
+@media (max-width: $mantine-breakpoint-md) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
 }
 
-.segmentFilled {
-  background-color: var(--mantine-color-brand-filled);
-}
+@media (max-width: $mantine-breakpoint-xs) {
+  .study {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
 
-.segmentEmpty {
-  background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-3));
-}
-
-/* Partial fill: last segment at e.g. 50% */
-.segmentPartial {
-  background: linear-gradient(
-    to right,
-    var(--mantine-color-brand-filled) 50%,
-    light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-3)) 50%
-  );
-}
-
-/* Divider between languages */
-.languageDivider {
-  height: 1px;
-  background-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-5));
-  margin: 0;
-}
-
-/* CEFR info box */
-.cefrBox {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-  padding: 0.65rem 0.75rem;
-  background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
-  border: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
-  border-radius: 0.4rem;
-}
-
-.cefrIcon {
-  color: var(--mantine-color-brand-filled);
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.cefrText {
-  font-size: 0.72rem;
-  color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-gray-5));
-  line-height: 1.5;
-  margin: 0;
+  .languagesPanel {
+    padding: 1.25rem;
+  }
 }

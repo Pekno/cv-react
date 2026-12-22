@@ -48,6 +48,19 @@ import {
   SiPihole,
   SiJest,
   SiJquery,
+  SiGodotengine,
+  SiVite,
+  SiDiscord,
+  SiUnity,
+  SiJira,
+  SiConfluence,
+  SiTeamcity,
+  SiOctopusdeploy,
+  SiSpringboot,
+  SiMoodle,
+  SiScrumalliance,
+  SiTestinglibrary,
+  SiDiagramsdotnet,
 } from '@icons-pack/react-simple-icons';
 import classes from './TechPill.module.css';
 
@@ -111,6 +124,19 @@ const ICON_MAP: Record<string, IconComponent> = {
   pihole: SiPihole,
   jest: SiJest,
   jquery: SiJquery,
+  godotengine: SiGodotengine,
+  vite: SiVite,
+  discord: SiDiscord,
+  unity: SiUnity,
+  jira: SiJira,
+  confluence: SiConfluence,
+  teamcity: SiTeamcity,
+  octopusdeploy: SiOctopusdeploy,
+  springboot: SiSpringboot,
+  moodle: SiMoodle,
+  scrumalliance: SiScrumalliance,
+  testinglibrary: SiTestinglibrary,
+  diagramsdotnet: SiDiagramsdotnet,
 };
 
 function getTechIcon(slug: string): IconComponent | null {
@@ -127,7 +153,7 @@ const TechPill = ({ item }: TechPillProps): React.ReactElement => {
     <div className={classes.techPill}>
       {IconComp && (
         <span className={classes.techPillIcon}>
-          <IconComp size={13} color="#ffffff" />
+          <IconComp size={12} color="currentColor" />
         </span>
       )}
       <span className={classes.techPillName}>{item.name}</span>

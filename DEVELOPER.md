@@ -97,7 +97,7 @@ Sections register themselves using the decorator pattern:
 
 ```typescript
 // In a section component
-export default createRegisteredSection<SectionProps>('sectionName',({ data, evenSection = false }) => {
+export default createRegisteredSection<SectionProps>('sectionName',({ data, meta }) => {
 ```
 
 This system:
@@ -109,9 +109,17 @@ This system:
 
 The project uses component composition to build complex UIs from simpler components:
 
-1. **Section Wrapper**: A common `Section` component provides consistent styling and layout
+1. **Section Wrapper**: A common `Section` component (`id`, `title`, optional `lead` subtitle, `className`, children) provides consistent styling and layout. Headings are auto-numbered via a CSS counter.
 2. **Sub-components**: Each section has its own specialized sub-components
 3. **Composition over Inheritance**: Component behavior is extended through composition rather than inheritance
+
+### Styling, Design Tokens & Motion
+
+- **Design tokens** live in `src/theme/variables.css`: light values in `:root`, dark overrides in `:root[data-mantine-color-scheme='dark']`. Do **not** use `light-dark()` inside `:root` (postcss-preset-mantine compiles it to a selector that never matches); it is fine in component CSS Modules. Brand shades come from Mantine (`--mantine-color-brand-*`), generated from `primaryColor`.
+- **Fonts** (via `@fontsource-variable`): Figtree (display), Inter (body), JetBrains Mono (labels).
+- **Motion**: scroll-in animations use the `motion` package. `src/components/common/Motion/Reveal.tsx` exports `Reveal`, `RevealGroup`, `RevealItem` and `revealVariants`. `LazyMotion` runs in strict mode, so components must use `m.*` (not `motion.*`).
+- **SpotlightCard** (`src/components/common/Spotlight/SpotlightCard.tsx`): card with a cursor-following glow.
+- `@mantine/carousel` and Embla were removed.
 
 ### Asset Management
 
@@ -453,11 +461,11 @@ import { createRegisteredSection } from '@decorators/section.decorator';
 import classes from './NewSection.module.css';
 
 // Define the component as a plain function first
-const NewSectionComponent = ({ data, meta, evenSection = false }: NewSectionProps) => {
+const NewSectionComponent = ({ data, meta }: NewSectionProps) => {
   const { t } = useLanguage();
 
   return (
-    <Section id="newSection" title={t('menu.newSection')} evenSection={evenSection}>
+    <Section id="newSection" title={t('menu.newSection')}>
       <Title order={2}>{t('sections.newSection.title')}</Title>
       <Text>{t('sections.newSection.subtitle')}</Text>
       

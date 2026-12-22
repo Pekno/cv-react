@@ -10,7 +10,6 @@ export type SectionDataTypes = SectionTypeRegistry[keyof SectionTypeRegistry];
 export interface SectionProps<T extends SectionDataTypes> {
   meta: MetaData;
   data: T;
-  evenSection?: boolean;
 }
 
 // Improved type-safe Section interface

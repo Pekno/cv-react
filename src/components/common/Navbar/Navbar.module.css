@@ -1,28 +1,35 @@
+.navbar {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 2rem 1.5rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
 .link {
-  display: block;
-  padding: 8px 12px;
-  border-radius: var(--mantine-radius-sm);
-  text-decoration: none;
-  color: var(--mantine-color-brand-filled);
-  font-weight: 500;
-}
-
-.link:hover {
-  background-color: light-dark(var(--mantine-primary-color-0), rgba(255, 255, 255, 0.07));
-}
-
-.active {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
   font-weight: 600;
-  position: relative;
+  letter-spacing: -0.02em;
+  color: var(--text-muted);
 }
 
-.active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: 4px;
-  background-color: var(--mantine-color-brand-filled);
-  border-radius: 0 var(--mantine-radius-sm) var(--mantine-radius-sm) 0;
+.link[data-active] {
+  color: var(--text-strong);
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--brand-strong);
 }

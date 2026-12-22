@@ -1,5 +1,24 @@
 import { ProfileData } from "../types/profile-data.types";
 
+// Demo images (generated illustrations of fictional companies, projects and hobbies)
+import codecraftLogo from "../assets/demo/companies/codecraft.webp";
+import datasphereLogo from "../assets/demo/companies/datasphere.webp";
+import techinnovateLogo from "../assets/demo/companies/techinnovate.webp";
+import webpioneersLogo from "../assets/demo/companies/webpioneers.webp";
+import chessImage from "../assets/demo/hobbies/chess.webp";
+import cookingImage from "../assets/demo/hobbies/cooking.webp";
+import hikingImage from "../assets/demo/hobbies/hiking.webp";
+import japanImage from "../assets/demo/hobbies/japan.webp";
+import norwayNorthernLightsImage from "../assets/demo/hobbies/norway-northern-lights.webp";
+import photographyImage from "../assets/demo/hobbies/photography.webp";
+import defaultPicture from "../assets/profiles/default.jpg";
+import aiImageGeneratorImage from "../assets/demo/projects/ai-image-generator.webp";
+import bookingSystemImage from "../assets/demo/projects/booking-system.webp";
+import cryptoDashboardImage from "../assets/demo/projects/crypto-dashboard.webp";
+import healthTrackerImage from "../assets/demo/projects/health-tracker.webp";
+import smartHomeImage from "../assets/demo/projects/smart-home.webp";
+import weatherAppImage from "../assets/demo/projects/weather-app.webp";
+
 /**
  * Example profile data for demonstrating the CV structure
  * Replace with your own information
@@ -10,7 +29,7 @@ export const profileData: ProfileData = {
     defaultLang: "en",
     siteUrl: "https://alexmorgan.dev",
     profilePictures: [
-      "./src/assets/profiles/default.jpg",
+      defaultPicture,
       // Add more profile pictures if needed
     ],
     pdfResume: {
@@ -47,8 +66,11 @@ export const profileData: ProfileData = {
     {
       sectionName: "about",
       data: {
-        yearsOfExperience: 8,
-        stackFocus: "React / Node.js / Go",
+        stackFocus: [
+          { name: "React", icon: "react" },
+          { name: "Node.js", icon: "nodedotjs" },
+          { name: "Go", icon: "go" },
+        ],
         location: "San Francisco, CA",
       },
     },
@@ -187,18 +209,22 @@ export const profileData: ProfileData = {
           {
             id: "english",
             value: 100,
+            level: "Native",
           },
           {
             id: "french",
             value: 90,
+            level: "C1",
           },
           {
             id: "spanish",
             value: 65,
+            level: "B1",
           },
           {
             id: "german",
             value: 40,
+            level: "A2",
           },
         ],
       },
@@ -213,7 +239,7 @@ export const profileData: ProfileData = {
             id: "TechInnovate",
             startDate: new Date("2022-04-01"),
             companyName: "TechInnovate Solutions",
-            companyLogo: "./src/assets/companies/techinnovate.png",
+            companyLogo: techinnovateLogo,
             contexts: [1, 2, 3],
             technologies: [
               [{ name: "React", icon: "react" }, { name: "TypeScript", icon: "typescript" }, { name: "Next.js", icon: "nextdotjs" }, { name: "AWS", icon: "aws" }],
@@ -221,13 +247,15 @@ export const profileData: ProfileData = {
               [{ name: "GitHub Actions", icon: "githubactions" }, { name: "Terraform", icon: "terraform" }, { name: "Jest", icon: "jest" }],
             ],
             isCurrent: true,
+            workMode: "remote",
           },
           {
             id: "DataSphere",
             startDate: new Date("2019-08-15"),
             endDate: new Date("2022-03-25"),
             companyName: "DataSphere Analytics",
-            companyLogo: "./src/assets/companies/datasphere.png",
+            companyLogo: datasphereLogo,
+            workMode: "onsite",
             contexts: [1, 2],
             technologies: [
               [{ name: "Python", icon: "python" }, { name: "FastAPI", icon: "fastapi" }, { name: "PostgreSQL", icon: "postgresql" }, { name: "Docker", icon: "docker" }],
@@ -239,7 +267,7 @@ export const profileData: ProfileData = {
             startDate: new Date("2017-02-01"),
             endDate: new Date("2019-08-01"),
             companyName: "CodeCraft Technologies",
-            companyLogo: "./src/assets/companies/codecraft.png",
+            companyLogo: codecraftLogo,
             contexts: [1, 2],
             technologies: [
               [{ name: ".NET Core", icon: "dotnet" }, { name: "C#", icon: "csharp" }, { name: "SQL Server", icon: "mysql" }, { name: "Azure DevOps", icon: "azuredevops" }],
@@ -251,11 +279,36 @@ export const profileData: ProfileData = {
             startDate: new Date("2015-05-15"),
             endDate: new Date("2017-01-15"),
             companyName: "Web Pioneers Inc.",
-            companyLogo: "./src/assets/companies/webpioneers.png",
+            companyLogo: webpioneersLogo,
             contexts: [1],
             technologies: [
               [{ name: "JavaScript", icon: "javascript" }, { name: "jQuery", icon: "jquery" }, { name: "PHP", icon: "php" }, { name: "MySQL", icon: "mysql" }, { name: "HTML/CSS", icon: "html5" }],
             ],
+          },
+        ],
+      },
+    },
+
+    // Initiatives Section
+    {
+      sectionName: "initiatives",
+      data: {
+        items: [
+          {
+            id: "mcpServer",
+            year: "2025",
+            links: [
+              { url: "https://github.com/your-username/your-mcp-server", labelKey: "github" },
+              { url: "https://www.npmjs.com/package/your-mcp-server", labelKey: "npm" },
+            ],
+            technologies: [
+              { name: "TypeScript", icon: "typescript" },
+              { name: "MCP", icon: "mcp" },
+            ],
+          },
+          {
+            id: "reviewGuidelines",
+            year: "2024",
           },
         ],
       },
@@ -268,38 +321,52 @@ export const profileData: ProfileData = {
         projects: [
           {
             id: "healthTracker",
-            image: "./src/assets/projects/health-tracker.webp",
-            link: "https://github.com/alexmorgan-dev/health-tracker",
-            linkTextKey: "sourceCodeHere",
+            image: healthTrackerImage,
+            featured: true,
+            year: "2024",
+            technologies: [
+              { name: "React Native", icon: "react" },
+              { name: "Express", icon: "express" },
+              { name: "MongoDB", icon: "mongodb" },
+            ],
+            links: [
+              { url: "https://health-tracker.alexmorgan.dev", labelKey: "tryIt" },
+              { url: "https://github.com/alexmorgan-dev/health-tracker", labelKey: "sourceCodeHere" },
+            ],
           },
           {
             id: "cryptoDashboard",
-            image: "./src/assets/projects/crypto-dashboard.webp",
+            image: cryptoDashboardImage,
+            year: "2023",
+            technologies: [
+              { name: "React", icon: "react" },
+              { name: "Node.js", icon: "nodedotjs" },
+            ],
             link: "https://crypto-dashboard.alexmorgan.dev",
             linkTextKey: "tryIt",
           },
           {
             id: "smartHome",
-            image: "./src/assets/projects/smart-home.webp",
+            image: smartHomeImage,
             link: "https://github.com/alexmorgan-dev/smart-home-hub",
             linkTextKey: "sourceCodeHere",
             live: false,
           },
           {
             id: "aiImageGenerator",
-            image: "./src/assets/projects/ai-image-generator.webp",
+            image: aiImageGeneratorImage,
             link: "https://ai-image-generator.alexmorgan.dev",
             linkTextKey: "tryIt",
           },
           {
             id: "weatherApp",
-            image: "./src/assets/projects/weather-app.webp",
+            image: weatherAppImage,
             link: "https://weather-app.alexmorgan.dev",
             linkTextKey: "tryIt",
           },
           {
             id: "bookingSystem",
-            image: "./src/assets/projects/booking-system.webp",
+            image: bookingSystemImage,
             link: "https://github.com/alexmorgan-dev/booking-system",
             linkTextKey: "sourceCodeHere",
             live: false,
@@ -315,42 +382,42 @@ export const profileData: ProfileData = {
         items: [
           {
             id: "japan",
-            image: "./src/assets/hobbies/japan.webp",
+            image: japanImage,
             icon: "travel_explore",
             colSpan: 1,
             rowSpan: 2,
           },
           {
             id: "hiking",
-            image: "./src/assets/hobbies/hiking.webp",
+            image: hikingImage,
             icon: "hiking",
             colSpan: 2,
             rowSpan: 1,
           },
           {
             id: "cooking",
-            image: "./src/assets/hobbies/cooking.webp",
+            image: cookingImage,
             icon: "restaurant",
             colSpan: 1,
             rowSpan: 1,
           },
           {
             id: "photography",
-            image: "./src/assets/hobbies/photography.webp",
+            image: photographyImage,
             icon: "photo_camera",
             colSpan: 1,
             rowSpan: 1,
           },
           {
             id: "gaming",
-            image: "./src/assets/hobbies/chess.webp",
+            image: chessImage,
             icon: "sports_esports",
             colSpan: 1,
             rowSpan: 1,
           },
           {
             id: "skiing",
-            image: "./src/assets/hobbies/norway-northern-lights.webp",
+            image: norwayNorthernLightsImage,
             icon: "downhill_skiing",
             colSpan: 2,
             rowSpan: 1,

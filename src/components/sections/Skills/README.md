@@ -9,17 +9,15 @@ src/components/sections/Skills/
 ├── Skills.tsx                # Main component
 ├── Skills.module.css         # Styles
 ├── Skills.types.ts           # Type definitions
-├── README.md                 # This file
-└── components/               # Sub-components
-    ├── SkillCard/            # Card for displaying functional qualities
-    └── TechCategory/         # Technical skills category display
+└── README.md                 # This file
 ```
 
 ## Features
 
-- Functional qualities display with icons and badges
+- Layout: tech marquee, strength cards, then stack / key competencies panels
+- Strength cards (`mainSkills`) with icons and badges (optional)
 - Technical skills organized by categories
-- Key competencies list
+- Key competencies list (`competencies`, optional)
 - Technology pills with white SVG icons from [Simple Icons](https://simpleicons.org/)
 - Responsive grid layout
 
@@ -32,7 +30,7 @@ The `Skills` section requires the following data structure:
 {
   sectionName: "skills",
   data: {
-    mainSkills: [
+    mainSkills?: [          // Optional: omit to hide the strength cards
       {
         id: string;           // ID matching translation key (e.g., "leadership")
         icon: string;         // Icon name from @tabler/icons-react (e.g., "IconBriefcase")
@@ -50,7 +48,7 @@ The `Skills` section requires the following data structure:
         ]
       }
     ],
-    competencies: [
+    competencies?: [        // Optional: omit to hide the competencies list
       {
         id: string;           // ID matching translation key (e.g., "participate")
       }
@@ -242,32 +240,6 @@ export default registerSection<SkillsData>({ type: 'skills' })(Skills);
 ## Styling
 
 The component uses CSS modules for styling. The main styles are defined in `Skills.module.css`. 
-
-## Sub-components
-
-### SkillCard
-
-Displays a functional quality with its title, description, and badges.
-
-```typescript
-interface SkillCardProps {
-  title: string;
-  description: string;
-  icon: TablerIcon;
-  badges: string[];
-}
-```
-
-### TechCategory
-
-Displays a category of technical skills with shield.io badges.
-
-```typescript
-interface TechCategoryProps {
-  title: string;
-  items: string[];
-}
-```
 
 ## Notes for Implementation
 

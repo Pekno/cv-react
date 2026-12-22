@@ -20,9 +20,11 @@ export interface Competency {
 }
 
 export interface SkillsData {
-  mainSkills: MainSkill[];
+  /** Strength cards. Optional. */
+  mainSkills?: MainSkill[];
   categories: TechCategory[];
-  competencies: Competency[];
+  /** Key competencies list. Optional. */
+  competencies?: Competency[];
 }
 
 export interface SkillsProps extends SectionProps<SkillsData> { }

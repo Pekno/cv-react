@@ -11,7 +11,7 @@ A modern, responsive CV/portfolio web application built with React, TypeScript, 
 - [README.md](README.md) — setup, customization guide, asset management, Docker deployment
 - [DEVELOPER.md](DEVELOPER.md) — architecture details, type system, adding new sections, build optimization, i18n system
 - [DEPLOYMENT.md](DEPLOYMENT.md) — deployment instructions (Netlify, Vercel, Docker + GitHub Actions)
-- Section-specific docs: [About](src/components/sections/About/README.md), [Skills](src/components/sections/Skills/README.md), [Education](src/components/sections/Education/README.md), [Experiences](src/components/sections/Experiences/README.md), [Projects](src/components/sections/Projects/README.md), [Hobbies](src/components/sections/Hobbies/README.md), [ProjectStats](src/components/sections/ProjectStats/README.md)
+- Section-specific docs: [About](src/components/sections/About/README.md), [Skills](src/components/sections/Skills/README.md), [Education](src/components/sections/Education/README.md), [Experiences](src/components/sections/Experiences/README.md), [Projects](src/components/sections/Projects/README.md), [Initiatives](src/components/sections/Initiatives/README.md), [Hobbies](src/components/sections/Hobbies/README.md), [ProjectStats](src/components/sections/ProjectStats/README.md)
 
 ## Commands
 
@@ -70,6 +70,9 @@ A second plugin (`plugins/vite-plugin-dynamic-favicon`) generates a favicon from
 ### Key Conventions
 
 - CSS Modules (`.module.css`) for component styles, with PostCSS + Mantine preset
+- Styling & motion: design tokens in `src/theme/variables.css` (light in `:root`, dark in `:root[data-mantine-color-scheme='dark']`; no `light-dark()` in `:root`, fine in modules)
+- Animate with the `motion` package via `Reveal`/`RevealGroup`/`RevealItem` (`components/common/Motion`); LazyMotion is strict, so use `m.*`, never `motion.*`
+- `Section` takes `id`, `title`, optional `lead`, `className`; cards can use `SpotlightCard`
 - Strict TypeScript: `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noUncheckedIndexedAccess`
 - Components use Mantine's `@mantine/core` primitives (Text, Title, Grid, AppShell, etc.)
 - Theme color is configured via `primaryColor` hex in profile data; palette is auto-generated

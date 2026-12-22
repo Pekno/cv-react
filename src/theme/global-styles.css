@@ -1,64 +1,92 @@
-/* Global styles for the CV application */
+/* Global base styles */
 
-html, body {
+html {
   scroll-behavior: smooth;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-body {
-  color: var(--text-color);
-  line-height: 1.6;
-  font-family: 'Signika', sans-serif;
+  scroll-padding-top: var(--header-offset);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  font-family: var(--font-body);
+  color: var(--text-body);
+  background-color: var(--bg-page);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
 h1, h2, h3, h4, h5, h6 {
-  margin-top: 0;
-  margin-bottom: var(--mantine-spacing-md);
-  color: var(--text-secondary);
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-  font-family: 'Signika', sans-serif;
-  transition: color 0.3s ease;
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  letter-spacing: -0.02em;
 }
 
 p {
-  margin-top: 0;
-  margin-bottom: var(--mantine-spacing-md);
-  transition: color 0.3s ease;
+  margin: 0;
 }
 
 a {
-  color: var(--mantine-color-brand-filled);
+  color: var(--brand-strong);
   text-decoration: none;
-  transition: color 0.2s ease;
 }
 
-a:hover {
-  color: var(--mantine-primary-color-7);
-  text-decoration: underline;
+::selection {
+  background-color: var(--brand);
+  color: #fff;
 }
 
-button, a, [role="button"] {
-  cursor: pointer !important;
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.transition-fast {
-  transition: 150ms ease !important;
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
-.transition-normal {
-  transition: 250ms ease !important;
+/* Film grain over the whole page: a premium texture that costs one SVG */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.transition-slow {
-  transition: 350ms ease !important;
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
 }
 
-*:focus-visible {
-  outline: 2px solid var(--mantine-color-brand-filled);
-  outline-offset: 2px;
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand);
+}
+
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Section numbering (see Section.module.css) */
+main {
+  counter-reset: section;
 }

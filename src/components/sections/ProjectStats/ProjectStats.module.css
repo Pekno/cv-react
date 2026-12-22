@@ -1,86 +1,49 @@
-/* Optimized ProjectStats CSS */
-.statsGrid {
-  margin-top: var(--space-xl);
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
 }
 
-.statCard {
-  padding: var(--space-xl);
+.card {
   height: 100%;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  transition: transform var(--transition-normal), 
-              box-shadow var(--transition-normal);
-  border-radius: var(--radius-md);
-  border: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
+  gap: 0.35rem;
 }
 
-.statCard:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
-  border-color: light-dark(var(--mantine-color-brand-filled-light), var(--mantine-color-brand-filled));
+.icon {
+  color: var(--brand-strong);
+  margin-bottom: 0.75rem;
 }
 
-.statValue {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin: var(--space-sm) 0;
-  color: var(--mantine-color-brand-filled);
-  display: flex;
-  align-items: center;
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text-strong);
 }
 
-.statValue span {
-  font-size: 1rem;
-  margin-left: var(--space-xs);
-  opacity: 0.8;
+.unit {
+  margin-left: 0.15rem;
+  font-size: 0.5em;
+  color: var(--brand-strong);
 }
 
-.statIcon {
-  margin-bottom: var(--space-md);
-  background-color: var(--mantine-color-brand-filled);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  transition: transform var(--transition-fast);
-}
-
-.statCard:hover .statIcon {
-  transform: scale(1.1);
-}
-
-.statLabel {
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin-top: auto;
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .summary {
-  margin-top: var(--space-2xl);
-  text-align: center;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .statCard {
-    padding: var(--space-lg);
-  }
-}
-
-@media (max-width: 576px) {
-  .statValue {
-    font-size: 2rem;
-  }
-  
-  .summary {
-    margin-top: var(--space-xl);
-  }
+  margin-top: 2rem;
+  max-width: 42rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-muted);
 }

@@ -2,6 +2,7 @@
 import { Plugin, HtmlTagDescriptor } from "vite";
 import fs from "fs";
 import path from "path";
+import { generateBrandPalette } from "../src/utils/themeUtils";
 import {
   loadProfileData,
   loadTranslations,
@@ -69,6 +70,26 @@ function escapeHtml(str: string): string {
     .replace(/"/g, "&quot;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
+}
+
+/** The loading screen's name/title block in index.html. */
+const BOOT_TEXT_RE = /<div class="boot-text">[\s\S]*?<\/div>/;
+
+/**
+ * Loading screen text: the same name and job title the hero shows, so they can glide into place.
+ */
+function bootText(name: string, translations: PluginTranslations): string {
+  const about = translations.sections?.about;
+  const title = escapeHtml(about?.jobTitle ?? "");
+  const highlight = about?.jobTitleHighlight
+    ? ` <span class="boot-hl">${escapeHtml(about.jobTitleHighlight)}</span>`
+    : "";
+  return (
+    `<div class="boot-text">` +
+    `<p class="boot-name" data-boot="name">${escapeHtml(name)}</p>` +
+    `<p class="boot-role" data-boot="role">${title}${highlight}</p>` +
+    `</div>`
+  );
 }
 
 /**
@@ -175,17 +196,13 @@ function extractSeoValues(
   const rawSummary = translations.sections?.about?.summary ?? "";
   const menuItems = Object.values(translations.menu ?? {}).filter(Boolean);
 
-  const fullTitle = jobTitleHighlight
-    ? `${name} | ${jobTitleHighlight} — ${jobTitle}`
-    : `${name} | ${jobTitle}`;
-
-  const fullJobTitle = jobTitleHighlight
-    ? `${jobTitleHighlight} — ${jobTitle}`
-    : jobTitle;
+  // Same order as the hero: "Software Engineer Full Stack", "Senior Software Engineer, AI"
+  const fullJobTitle = `${jobTitle} ${jobTitleHighlight}`.trim();
+  const fullTitle = `${name} | ${fullJobTitle}`;
 
   const cleanSummary = sanitizeText(rawSummary);
   const description = truncate(cleanSummary, 160);
-  const keywords = [name, jobTitle, jobTitleHighlight, ...menuItems]
+  const keywords = [name, fullJobTitle, ...menuItems]
     .filter(Boolean)
     .join(", ");
 
@@ -519,6 +536,7 @@ export default function seoMetadataPlugin(
 
         // Start from the built HTML and replace language-specific content
         let langHtml = replaceLanguageSeo(builtHtml, lang, seo, baseUrl);
+        langHtml = langHtml.replace(BOOT_TEXT_RE, () => bootText(cachedProfileData.meta.name, translations));
 
         // Add hreflang alternate links
         if (baseUrl) {
@@ -593,7 +611,13 @@ export default function seoMetadataPlugin(
             .replace(
               /<meta\s+name="theme-color"\s+content="[^"]*"\s*\/?>/,
               `<meta name="theme-color" content="${seo.themeColor}" />`
-            );
+            )
+            .replace(BOOT_TEXT_RE, () => bootText(seo.name, translations))
+            // Palette shades for the loading screen's "Full Stack" gradient (Mantine's vars don't exist yet)
+            .replace(/<div id="boot" class="boot"/, () => {
+              const palette = generateBrandPalette(seo.themeColor);
+              return `<div id="boot" class="boot" style="--boot-b4:${palette[4]};--boot-b8:${palette[8]}"`;
+            });
 
           // Build new tags to inject
           const tags: HtmlTagDescriptor[] = [

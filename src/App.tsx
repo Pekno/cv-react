@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { AppShell } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import './App.css';
+import { LazyMotion, MotionConfig, domMax } from 'motion/react';
 import Header from './components/common/Header/Header';
 import Navbar from './components/common/Navbar/Navbar';
 import ScrollToTop from './components/common/ScrollToTop/ScrollToTop';
@@ -11,6 +11,7 @@ import { useProfileData } from './hooks/useProfileData';
 import { getI18nKey, sectionRegistry } from './decorators/section.decorator';
 import Footer from './components/common/Footer/Footer';
 import i18n from './i18n/i18n';
+import { handoffBoot } from '@/utils/bootHandoff';
 
 // The build process will replace this with explicit imports of only the used sections
 import.meta.glob('./components/sections/*/*.tsx', { eager: true });
@@ -37,6 +38,11 @@ const App: React.FC = () => {
   }, [lang, navigate]);
   const [opened, { toggle }] = useDisclosure(false);
 
+  // Runs after the sections' first render: hand the loading screen over to the hero
+  useEffect(() => {
+    void handoffBoot();
+  }, []);
+
   // Get all registered sections in the registry
   const registeredSectionTypes = useMemo(() => {
     return Object.keys(sectionRegistry) as Array<keyof typeof sectionRegistry>;
@@ -49,10 +55,9 @@ const App: React.FC = () => {
         registeredSectionTypes.includes(section.sectionName) && 
         sectionRegistry[section.sectionName]?.component != null
       )
-      .map((section, index) => ({
+      .map((section) => ({
         type: section.sectionName,
         data: section.data,
-        evenSection: index % 2 === 0,
         component: sectionRegistry[section.sectionName]?.component
       }));
   }, [data.sections, registeredSectionTypes]);
@@ -66,18 +71,21 @@ const App: React.FC = () => {
   }, [sectionsToRender, t]);
 
   return (
+    // reducedMotion="user": transforms are skipped when the OS asks for reduced motion
+    <LazyMotion features={domMax} strict>
+    <MotionConfig reducedMotion="user">
     <AppShell
       navbar={{
         width: 250,
-        breakpoint: 'md',
-        collapsed: { desktop: !opened, mobile: !opened },
+        breakpoint: 'lg',
+        collapsed: { desktop: true, mobile: !opened },
       }}
-      header={{ height: 60 }}
+      header={{ height: 72 }}
     >
       <Header opened={opened} toggle={toggle} menuItems={menuItems} />
       <Navbar menuItems={menuItems} toggle={toggle} />
 
-      <AppShell.Main pt={60}>
+      <AppShell.Main pt={0}>
         {sectionsToRender.map(section => {
           const Component = section.component;
           
@@ -90,7 +98,6 @@ const App: React.FC = () => {
               key={section.type}
               data={section.data}
               meta={data.meta}
-              evenSection={section.evenSection}
             />
           );
         })}
@@ -98,6 +105,8 @@ const App: React.FC = () => {
         <ScrollToTop />
       </AppShell.Main>
     </AppShell>
+    </MotionConfig>
+    </LazyMotion>
   );
 };
 

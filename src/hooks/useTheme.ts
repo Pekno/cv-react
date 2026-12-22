@@ -53,24 +53,20 @@ export const useTheme = (): UseThemeReturn => {
  * @returns Theme state management object
  */
 export const useThemeState = (): UseThemeStateReturn => {
-  // Check if user prefers dark mode
-  const prefersDarkScheme = useMediaQuery("(prefers-color-scheme: dark)");
+  // Read synchronously so the first render matches the inline script in index.html
+  const prefersDarkScheme = useMediaQuery(
+    "(prefers-color-scheme: dark)",
+    typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches,
+    { getInitialValueInEffect: false }
+  );
 
-  // Use Mantine's useLocalStorage hook to persist theme preference
-  // Default to system preference if no stored value exists
-  const [colorScheme, setColorScheme] = useLocalStorage<MantineColorScheme>({
+  // Only an explicit toggle is stored; until then the system preference applies and is followed live
+  const [storedScheme, setColorScheme] = useLocalStorage<MantineColorScheme | undefined>({
     key: "cv-theme-color-scheme",
-    defaultValue: prefersDarkScheme ? "dark" : "light",
+    defaultValue: undefined,
+    getInitialValueInEffect: false,
   });
-
-  // Update theme when system preference changes if user hasn't manually set a preference
-  useEffect(() => {
-    const hasUserPreference =
-      localStorage.getItem("cv-theme-color-scheme") !== null;
-    if (!hasUserPreference) {
-      setColorScheme(prefersDarkScheme ? "dark" : "light");
-    }
-  }, [prefersDarkScheme, setColorScheme]);
+  const colorScheme: MantineColorScheme = storedScheme ?? (prefersDarkScheme ? "dark" : "light");
 
   const toggleColorScheme = useCallback(
     (value?: MantineColorScheme) => {

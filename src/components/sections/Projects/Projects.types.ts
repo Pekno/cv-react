@@ -1,12 +1,26 @@
 import { TranslationKey } from "@app-types/translations.types";
 import { SectionProps } from "@app-types/profile-data.types";
+import { TechItem } from "@components/common/TechPill/TechPill";
+
+export interface ProjectLink {
+  url: string;
+  /** Label from `actions`; also picks the icon (sourceCodeHere → code, dockerHub → docker, others → arrow). */
+  labelKey: keyof ProjectActionsTranslations;
+}
 
 export interface ProjectItem {
   id: string;
   image: string;
+  /** Single link (kept for backward compatibility). Prefer `links`. */
   link?: string;
   linkTextKey?: keyof ProjectActionsTranslations;
+  /** Several links, e.g. live demo + source code. Takes precedence over `link`. */
+  links?: ProjectLink[];
   live?: boolean; // Whether the project is still actively maintained (default: true)
+  /** Shown as a large tile at the top of the grid. */
+  featured?: boolean;
+  technologies?: TechItem[];
+  year?: string;
 }
 
 export interface ProjectsData {
@@ -21,6 +35,11 @@ export interface ProjectsTranslations {
   items: ProjectItemsTranslations;
   actions: ProjectActionsTranslations;
   categories?: { [key: string]: string }; // optional category labels
+  /** Status badge labels. Optional: English defaults are used when missing. */
+  status?: { active: string; archived: string };
+  /** "Show {{count}} more projects" / "Show fewer projects". Optional: English defaults are used when missing. */
+  showMore?: string;
+  showLess?: string;
 }
 
 export interface ProjectActionsTranslations {

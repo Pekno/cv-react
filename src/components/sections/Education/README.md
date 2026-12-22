@@ -38,7 +38,8 @@ The `Education` section requires the following data structure:
     languages: [
       {
         id: string;          // Language ID matching translation key (e.g., "english")
-        value: number;       // Proficiency level (0-100)
+        value: number;       // Proficiency level (0-100), drives the bar
+        level?: string;      // Optional CEFR level (e.g. "C1"), shown instead of the percentage
       }
     ]
   }

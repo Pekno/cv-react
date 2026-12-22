@@ -1,24 +1,18 @@
 .scrollToTop {
-    position: fixed;
-    bottom: var(--mantine-spacing-xl);
-    right: var(--mantine-spacing-xl);
-    left: auto;
-    z-index: 10000;
-    background-color: var(--mantine-color-brand-filled);
-    color: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    width: 40px;
-    height: 40px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-glass);
+  color: var(--text-strong);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform var(--duration-fast) ease, color var(--duration-fast) ease;
 }
 
 .scrollToTop:hover {
-    background-color: var(--mantine-primary-color-7);
-}
-
-@media (max-width: 768px) {
-    .scrollToTop {
-        position: fixed;
-        bottom: var(--mantine-spacing-xs);
-        right: var(--mantine-spacing-xs);
-    }
+  background: var(--bg-glass);
+  color: var(--brand-strong);
+  transform: translateY(-2px);
 }

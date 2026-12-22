@@ -1,6 +1,6 @@
 # About Section
 
-This section serves as the introduction to your CV/profile and displays your personal information, job title, years of experience, and summary.
+This section serves as the introduction to your CV/profile and displays a hero with your name, role, tagline, summary, CV download, social links and profile photo with floating stat cards.
 
 ## Component Structure
 
@@ -9,17 +9,14 @@ src/components/sections/About/
 ├── About.tsx                # Main component
 ├── About.module.css         # Styles
 ├── About.types.ts           # Type definitions
-├── README.md                # This file
-└── components/              # Sub-components
-    ├── AnimatedCounter/     # Years of experience counter
-    └── EnhancedProfilePicture/ # Profile image with effects
+└── README.md                # This file
 ```
 
 ## Features
 
-- Profile picture display with enhanced effects
-- Animated counter for years of experience
-- Summary text with automatic company-name linking to the Experiences section
+- Hero layout: name, role, optional tagline, summary, CV download + socials, photo with floating stat cards
+- Live years-of-experience count (computed from the earliest experience start date when `yearsOfExperience` is omitted)
+- Summary text with automatic company-name linking to the Experiences section; wrap words in `**…**` to give them the role's brand gradient
 - Social media links with platform labels
 - CV download button
 - Stack focus, location, and availability info cards
@@ -34,8 +31,8 @@ The `About` section requires the following data structure:
 {
   sectionName: "about",
   data: {
-    yearsOfExperience: number;   // Number of years of experience
-    stackFocus?: string;         // Optional tech stack focus (e.g. "React / Node.js / Go")
+    yearsOfExperience?: number;  // Optional: omit to compute from the earliest experience start date
+    stackFocus?: TechItem[] | string; // Optional: logo chips under the job title (… link to Skills), or plain text
     location?: string;           // Optional location (e.g. "San Francisco, CA")
   }
 }
@@ -71,12 +68,14 @@ sections: {
   about: {
     jobTitle: string;              // Your job title
     jobTitleHighlight: string;     // Highlighted part of your job title (e.g. "Full Stack")
+    tagline?: string;              // Optional one-line value proposition under the job title
     experienceYears: string;       // Label above years counter (e.g. "YEARS OF")
     experienceLabel: string;       // Label below years counter (e.g. "EXPERIENCE")
     summary: string;               // Your personal/professional summary (supports \n for paragraphs)
     downloadResume: string;        // Text for the download button
     stackFocusLabel: string;       // Label for stack focus card
     locationLabel: string;         // Label for location card
+    workMode?: string;             // Optional line under the location (globe icon), e.g. "Remote"
     availabilityLabel: string;     // Label for availability card
     openForCollaboration: string;  // Text shown in availability card
   }
@@ -114,7 +113,7 @@ sections: [
     sectionName: "about",
     data: {
       yearsOfExperience: 5,
-      stackFocus: "React / Node.js / Go",
+      stackFocus: [{ name: "React", icon: "react" }, { name: "Node.js", icon: "nodedotjs" }, { name: "Go", icon: "go" }],
       location: "San Francisco, CA",
     },
   },
@@ -180,12 +179,6 @@ The component uses CSS modules for styling. The main styles are defined in `Abou
 
 The summary text is parsed to automatically detect company names from the Experiences section data. Matching names are rendered as anchor links that scroll to the corresponding experience entry.
 
-### Sub-components
+### Years of Experience
 
-#### AnimatedCounter
-
-Displays an animated number that counts up to the years of experience.
-
-#### EnhancedProfilePicture
-
-Displays your profile picture with hover effects and animations.
+Uses `data.yearsOfExperience` when set; otherwise the value is computed from the earliest start date in the Experiences section.

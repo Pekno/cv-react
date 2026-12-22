@@ -1,44 +1,145 @@
+/* AppShell.Header is a full-width fixed strip; make it invisible and float the bar inside it */
 .header {
-    position: fixed;
-    z-index: 100;
-    width: 100%;
-    background-color: transparent;
-    transition: all 0.4s ease-in-out;
-    padding: 1rem;
+  background: transparent;
+  pointer-events: none;
+  padding: 0.75rem clamp(0.75rem, 3vw, 1.5rem) 0;
 }
 
-.sticky {
-    background-color: light-dark(white, var(--mantine-color-dark-7));
-    box-shadow: 0 1px 3px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
-    padding: 0.5rem 1rem;
+.bar {
+  pointer-events: auto;
+  position: relative;
+  max-width: 1180px;
+  margin-inline: auto;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 0.5rem 0 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  overflow: hidden;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.brandName {
+  font-size: 0.95rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  margin-inline: auto;
 }
 
 .link {
-    display: block;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.25rem;
-    text-decoration: none;
-    color: var(--mantine-color-brand-filled);
-    font-weight: 500;
-    font-size: var(--mantine-font-size-sm);
+  position: relative;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-muted);
+  transition: color var(--duration-fast) ease;
 }
 
-.link:hover {
-    background-color: light-dark(var(--mantine-primary-color-0), rgba(255, 255, 255, 0.07));
+.link:hover,
+.link[data-active] {
+  color: var(--text-strong);
 }
 
-.active {
-    background-color: light-dark(var(--mantine-primary-color-0), rgba(255, 255, 255, 0.07));
-    font-weight: 600;
-    position: relative;
+.linkLabel {
+  position: relative;
+  z-index: 1;
 }
 
-.active::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background-color: var(--mantine-color-brand-filled);
+.indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--brand-soft);
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.cvButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 1rem;
+  margin-right: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--solid-bg);
+  color: var(--solid-fg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: transform var(--duration-fast) ease, background var(--duration-fast) ease;
+}
+
+.cvButton:hover {
+  background: var(--brand);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--brand));
+  transform-origin: 0 50%;
+}
+
+/* The full nav needs the whole bar: below lg it moves to the burger, above it the name gives way to the monogram */
+@media (max-width: $mantine-breakpoint-lg) {
+  .nav {
+    display: none;
+  }
+}
+
+@media (min-width: $mantine-breakpoint-lg) {
+  .brandName {
+    display: none;
+  }
+}
+
+@media (max-width: $mantine-breakpoint-xs) {
+  .brandName {
+    display: none;
+  }
 }

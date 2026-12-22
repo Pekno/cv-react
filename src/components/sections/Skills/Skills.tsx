@@ -1,10 +1,5 @@
 import React, { useMemo } from 'react';
 import {
-  Text,
-  Grid,
-  Title,
-} from '@mantine/core';
-import {
   IconBriefcase,
   IconTarget,
   IconBrain,
@@ -14,26 +9,22 @@ import {
   IconRefresh,
 } from '@tabler/icons-react';
 import { useLanguage } from '@hooks/useLanguage';
-import { TechPillGroup } from '@components/common/TechPill/TechPill';
+import { TechItem, TechPillGroup } from '@components/common/TechPill/TechPill';
 import Section from '@components/common/Section/Section';
+import SpotlightCard from '@components/common/Spotlight/SpotlightCard';
+import { Reveal, RevealGroup, RevealItem } from '@components/common/Motion/Reveal';
 import { createRegisteredSection } from '@decorators/section.decorator';
 import {
   SkillsProps,
-  MainSkill,
-  TechCategory,
-  Competency,
   qualityKey,
   chipKey,
   categoryKey,
   competencyTitleKey,
   competencyDescKey,
 } from './Skills.types';
-import SkillCard from './components/SkillCard/SkillCard';
 import classes from './Skills.module.css';
 
-const MemoizedSkillCard = React.memo(SkillCard);
-
-const TABLER_ICON_MAP: Record<string, React.ComponentType<{ size?: number }>> = {
+const TABLER_ICON_MAP: Record<string, React.ComponentType<{ size?: number; stroke?: number }>> = {
   IconBriefcase,
   IconTarget,
   IconBrain,
@@ -42,79 +33,89 @@ const TABLER_ICON_MAP: Record<string, React.ComponentType<{ size?: number }>> = 
   IconRefresh,
 };
 
-function getTablerIcon(iconName: string): React.ReactNode {
-  const Icon = TABLER_ICON_MAP[iconName] ?? IconBriefcase;
-  return <Icon size={24} />;
-}
+/** Endless strip of every technology; the list is rendered twice so the loop is seamless. */
+const TechMarquee = ({ items }: { items: TechItem[] }): React.JSX.Element => (
+  <div className={classes.marquee} aria-hidden>
+    <div className={classes.marqueeTrack}>
+      <TechPillGroup items={items} className={classes.marqueeGroup} />
+      <TechPillGroup items={items} className={classes.marqueeGroup} />
+    </div>
+  </div>
+);
 
-const SkillsSectionComponent = ({ data, evenSection = false }: SkillsProps): React.JSX.Element => {
+const SkillsSectionComponent = ({ data }: SkillsProps): React.JSX.Element => {
   const { t } = useLanguage();
+  const mainSkills = data.mainSkills ?? [];
+  const competencies = data.competencies ?? [];
 
-  const processedMainSkills = useMemo(() => {
-    return data.mainSkills.map((skill: MainSkill) => ({
-      icon: getTablerIcon(skill.icon),
-      title: t(qualityKey(skill.id, 'title')),
-      description: t(qualityKey(skill.id, 'desc')),
-      badges: skill.badges.map(b => t(chipKey(skill.id, b))),
-    }));
-  }, [data.mainSkills, t]);
+  const allTech = useMemo(() => {
+    const seen = new Set<string>();
+    return data.categories.flatMap((c) => c.items).filter((i) => !seen.has(i.name) && seen.add(i.name));
+  }, [data.categories]);
 
   return (
-    <Section id="skills" title={t('menu.skills')} evenSection={evenSection}>
-      <Grid gutter={30}>
-        {processedMainSkills.map((skill, index) => (
-          <Grid.Col span={{ base: 12, sm: 6, md: 4 }} key={index}>
-            <MemoizedSkillCard {...skill} />
-          </Grid.Col>
-        ))}
-      </Grid>
+    <Section id="skills" title={t('menu.skills')}>
+      <TechMarquee items={allTech} />
 
-      <div className={classes.competenciesWrapper}>
-        <div className={classes.competenciesGrid}>
-          {/* Key Professional Competencies */}
-          <div className={classes.competenciesColumn}>
-            <Title order={2} className={classes.columnHeading}>
-              {t('sections.skills.functional.keyCompetencies.title')}
-            </Title>
-            <div className={classes.competencyList}>
-              {data.competencies.map((competency: Competency) => (
-                <div key={competency.id} className={classes.competencyItem}>
-                  <div className={classes.competencyIconBox}>
-                    <IconCheck size={18} strokeWidth={2.5} />
-                  </div>
-                  <div className={classes.competencyText}>
-                    <Text className={classes.competencyTitle}>
-                      {t(competencyTitleKey(competency.id))}
-                    </Text>
-                    <Text className={classes.competencyDesc}>
-                      {t(competencyDescKey(competency.id))}
-                    </Text>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+      {mainSkills.length > 0 && (
+        <RevealGroup className={classes.strengths}>
+          {mainSkills.map((skill) => {
+            const Icon = TABLER_ICON_MAP[skill.icon] ?? IconBriefcase;
+            return (
+              <RevealItem key={skill.id}>
+                <SpotlightCard className={classes.strengthCard}>
+                  <span className={classes.strengthIcon}>
+                    <Icon size={20} stroke={1.8} />
+                  </span>
+                  <h3 className={classes.strengthTitle}>{t(qualityKey(skill.id, 'title'))}</h3>
+                  <p className={classes.strengthDesc}>{t(qualityKey(skill.id, 'desc'))}</p>
+                  {skill.badges.length > 0 && (
+                    <ul className={classes.tags}>
+                      {skill.badges.map((badge) => (
+                        <li key={badge}>{t(chipKey(skill.id, badge))}</li>
+                      ))}
+                    </ul>
+                  )}
+                </SpotlightCard>
+              </RevealItem>
+            );
+          })}
+        </RevealGroup>
+      )}
 
-          {/* Technologies & Libraries */}
-          <div className={classes.technologiesCard}>
-            <Title order={2} className={classes.columnHeading}>
-              {t('sections.skills.functional.libraries')}
-            </Title>
-            <div className={classes.categoryList}>
-              {data.categories.map((category: TechCategory) => (
-                <div key={category.id} className={classes.categoryGroup}>
-                  <div className={classes.categoryHeader}>
-                    <span className={classes.categoryDot} />
-                    <Text className={classes.categoryName}>
-                      {t(categoryKey(category.id))}
-                    </Text>
-                  </div>
+      <div className={classes.bottom} data-single={competencies.length === 0 || undefined}>
+        <Reveal id="skills-libraries" className={classes.panel}>
+          <h3 className={classes.panelTitle}>{t('sections.skills.functional.libraries')}</h3>
+          <dl className={classes.categories}>
+            {data.categories.map((category) => (
+              <div key={category.id} className={classes.categoryRow}>
+                <dt className={classes.categoryName}>{t(categoryKey(category.id))}</dt>
+                <dd>
                   <TechPillGroup items={category.items} />
-                </div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        {competencies.length > 0 && (
+          <Reveal className={classes.panel} delay={0.1}>
+            <h3 className={classes.panelTitle}>{t('sections.skills.functional.keyCompetencies.title')}</h3>
+            <ul className={classes.competencies}>
+              {competencies.map((c) => (
+                <li key={c.id} className={classes.competency}>
+                  <span className={classes.check}>
+                    <IconCheck size={14} stroke={2.5} />
+                  </span>
+                  <div>
+                    <p className={classes.competencyTitle}>{t(competencyTitleKey(c.id))}</p>
+                    <p className={classes.competencyDesc}>{t(competencyDescKey(c.id))}</p>
+                  </div>
+                </li>
               ))}
-            </div>
-          </div>
-        </div>
+            </ul>
+          </Reveal>
+        )}
       </div>
     </Section>
   );

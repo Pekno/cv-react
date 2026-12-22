@@ -8,7 +8,10 @@ export interface EducationItem {
 
 export interface LanguageItem {
   id: string;
+  /** 0–100, drives the bar. */
   value: number;
+  /** CEFR level shown instead of the percentage, e.g. "C2", "B1", "Native". */
+  level?: string;
 }
 
 export interface EducationData {

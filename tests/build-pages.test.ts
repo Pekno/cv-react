@@ -33,7 +33,7 @@ const EN = {
   locale: "en_US",
   jobTitle: "Software Engineer",
   highlight: "Full Stack",
-  fullTitle: "Alex Morgan | Full Stack — Software Engineer",
+  fullTitle: "Alex Morgan | Software Engineer Full Stack",
   canonical: `${SITE_URL}/en`,
 };
 
@@ -42,7 +42,7 @@ const FR = {
   locale: "fr_FR",
   jobTitle: "Ingénieur Logiciel",
   highlight: "Full Stack",
-  fullTitle: "Alex Morgan | Full Stack — Ingénieur Logiciel",
+  fullTitle: "Alex Morgan | Ingénieur Logiciel Full Stack",
   canonical: `${SITE_URL}/fr`,
 };
 

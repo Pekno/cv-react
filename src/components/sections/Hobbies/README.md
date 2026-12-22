@@ -52,7 +52,7 @@ The `Hobbies` section requires the following translation keys:
 // In en.ts/fr.ts
 sections: {
   hobbies: {
-    subtitle: string;          // Introductory subtitle text
+    subtitle: string;          // Intro text, shown as the Section `lead` under the title
     items: {
       [hobbyId: string]: {
         title: string;         // Hobby title (e.g. "Japan 2023")

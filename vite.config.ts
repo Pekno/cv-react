@@ -76,7 +76,8 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks: {
             react: ["react", "react-dom", "react-router-dom"],
-            mantine: ["@mantine/core", "@mantine/hooks", "@mantine/carousel"],
+            mantine: ["@mantine/core", "@mantine/hooks"],
+            motion: ["motion"],
             i18n: [
               "i18next",
               "react-i18next",

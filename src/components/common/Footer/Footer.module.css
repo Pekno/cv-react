@@ -1,16 +1,21 @@
 .footer {
-    border-top: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
-    width: 100%;
-    padding: 0 5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 2rem) 2.5rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
 }
 
-.footerText {
-    font-weight: lighter;
-    font-size: 10px;
-    color: "dimmed";
-    text-align: end;
-}
-
-.footerText > a{
-    color: var(--mantine-color-brand-filled);
+.footer a {
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-underline-offset: 3px;
 }

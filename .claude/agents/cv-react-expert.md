@@ -87,10 +87,10 @@ import { useLanguage } from '@hooks/useLanguage';
 import { MyProps } from './MySection.types';
 import classes from './MySection.module.css';
 
-const MySectionComponent = ({ data, meta, evenSection = false }: MyProps) => {
+const MySectionComponent = ({ data, meta }: MyProps) => {
   const { t } = useLanguage();
   return (
-    <Section id="mySection" title={t('menu.mySection')} evenSection={evenSection}>
+    <Section id="mySection" title={t('menu.mySection')}>
       {/* Content using Mantine components */}
     </Section>
   );
@@ -147,7 +147,7 @@ Key rules:
 | `src/decorators/section.decorator.ts` | createRegisteredSection, sectionRegistry |
 | `src/types/profile-data.types.ts` | SectionTypeRegistry, ProfileData, MetaData, SectionProps |
 | `src/types/translations.types.ts` | SectionTranslationRegistryMap, TranslationKey |
-| `src/components/common/Section/Section.tsx` | Wrapper for all sections (id, title, evenSection) |
+| `src/components/common/Section/Section.tsx` | Wrapper for all sections (id, title, lead) |
 | `src/data/profile-data.ts` | User's profile data |
 | `src/i18n/locales/en.ts` | English translations |
 | `src/i18n/locales/fr.ts` | French translations |
@@ -196,9 +196,9 @@ About, Skills, Education, Experiences, Projects, Hobbies, ProjectStats
 The `<Section>` component from `@components/common/Section/Section` provides:
 - `id: string` -- anchor for navigation (must match registry key)
 - `title: string` -- displayed section heading (use `t('menu.sectionName')`)
-- `evenSection?: boolean` -- alternating background styling
+- `lead?: ReactNode` -- optional subtitle under the title
 - `className?: string` -- additional CSS classes
-- Wraps content in `<Box component="section">` with a `<Container>`
+- Wraps content in a `<section>` with a `<Container>`; headings are auto-numbered via a CSS counter and animate in with `Reveal`
 
 ## When Working on This Project
 

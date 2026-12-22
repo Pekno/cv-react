@@ -11,7 +11,11 @@ export interface ExperienceItem {
   technologies: TechItem[][];
   contexts: number[];
   isCurrent?: boolean;
+  /** Shown as a badge beside the company name. */
+  workMode?: WorkMode;
 }
+
+export type WorkMode = 'remote' | 'onsite';
 
 export interface ExperiencesData {
   experiences: ExperienceItem[];
@@ -23,12 +27,19 @@ export interface ExperiencesProps extends SectionProps<ExperiencesData> {}
 export interface ExperiencesCompanyTranslations {
   jobTitle: string;
   contexts: string[];
+  /** Optional headline wins (2–3 short lines), shown even when the card is collapsed. */
+  highlights?: string[];
 }
 
 export interface ExperiencesTranslations {
   companies: {
     [experience: string]: ExperiencesCompanyTranslations;
   };
+  /** Optional labels for the bullet list toggle (English defaults otherwise). */
+  showMore?: string;
+  showLess?: string;
+  /** Optional work-mode badge labels (English defaults otherwise). */
+  workModes?: { remote?: string; onsite?: string };
 }
 
 // Helper function for experience translation keys

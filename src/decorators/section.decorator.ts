@@ -29,7 +29,7 @@ export const sectionRegistry: Record<
  * @returns A registered section component with proper typing
  *
  * @example
- * export default createRegisteredSection<AboutProps>('about', ({ data, meta, evenSection }) => {
+ * export default createRegisteredSection<AboutProps>('about', ({ data, meta }) => {
  *   // TypeScript automatically infers that data is AboutData
  *   // Full autocomplete and type checking work perfectly
  *   return (

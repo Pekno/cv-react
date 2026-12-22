@@ -1,13 +1,8 @@
 import React, { useState, useCallback } from 'react';
-import {
-  Text,
-  Modal,
-  Stack,
-  ActionIcon,
-  CloseButton,
-  Box,
-} from '@mantine/core';
+import { m } from 'motion/react';
+import { RevealGroup, revealVariants } from '@components/common/Motion/Reveal';
 import { useLanguage } from '@hooks/useLanguage';
+import Lightbox from '@components/common/Lightbox/Lightbox';
 import Section from '@components/common/Section/Section';
 import classes from './Hobbies.module.css';
 import { HobbiesProps, HobbyItem, hobbyKey } from './Hobbies.types';
@@ -30,14 +25,11 @@ const BentoCard = React.memo(({
   const rowSpan = item.rowSpan ?? 1;
 
   return (
-    <div
+    <m.div
+      variants={revealVariants}
       className={classes.card}
       data-col-span={colSpan}
       data-row-span={rowSpan}
-      style={{
-        gridColumn: `span ${colSpan}`,
-        gridRow: `span ${rowSpan}`,
-      }}
       onClick={() => onClick(item)}
       role="button"
       tabIndex={0}
@@ -64,127 +56,20 @@ const BentoCard = React.memo(({
         </div>
         <p className={classes.cardTitle}>{t(hobbyKey(item.id, 'title'))}</p>
       </div>
-    </div>
+    </m.div>
   );
 });
 
 BentoCard.displayName = 'BentoCard';
-
-// ── Lightbox Modal ────────────────────────────────────────────────────────────
 
 interface LightboxState {
   item: HobbyItem;
   index: number;
 }
 
-const HobbiesLightbox = ({
-  state,
-  items,
-  onClose,
-  onNavigate,
-  t,
-}: {
-  state: LightboxState;
-  items: HobbyItem[];
-  onClose: () => void;
-   
-  onNavigate: (index: number) => void;
-   
-  t: (key: ReturnType<typeof hobbyKey>) => string;
-}): React.JSX.Element => {
-  const { item, index } = state;
-  const hasPrev = index > 0;
-  const hasNext = index < items.length - 1;
-
-  return (
-    <Modal
-      opened
-      onClose={onClose}
-      size="xl"
-      padding={0}
-      radius="lg"
-      classNames={{
-        content: classes.modalContent,
-        body: classes.modalBody,
-        overlay: classes.modalOverlay,
-      }}
-      withCloseButton={false}
-      centered
-    >
-      <div className={classes.lightbox}>
-        {/* Left: image panel (2/3) */}
-        <div className={classes.lightboxImage}>
-          <img
-            src={item.image}
-            alt={t(hobbyKey(item.id, 'title'))}
-            className={classes.lightboxImg}
-          />
-        </div>
-
-        {/* Close button — top-right of modal */}
-        <CloseButton
-          onClick={onClose}
-          className={classes.lightboxClose}
-          aria-label="Close"
-        />
-
-        {/* Right: content panel (1/3) */}
-        <div className={classes.lightboxPanel}>
-          <Stack gap="md" className={classes.lightboxPanelInner}>
-            {/* Location label */}
-            <div className={classes.lightboxMeta}>
-              <span className={`material-symbols-outlined ${classes.lightboxMetaIcon}`}>
-                location_on
-              </span>
-              <span className={classes.lightboxSubtitle}>{t(hobbyKey(item.id, 'subtitle'))}</span>
-            </div>
-
-            {/* Title */}
-            <Text className={classes.lightboxTitle} component="h2">
-              {t(hobbyKey(item.id, 'title'))}
-            </Text>
-
-            {/* Description */}
-            <Text className={classes.lightboxDesc}>
-              {t(hobbyKey(item.id, 'desc'))}
-            </Text>
-
-            {/* Navigation */}
-            <div className={classes.lightboxNav}>
-              <ActionIcon
-                variant="subtle"
-                size="lg"
-                disabled={!hasPrev}
-                onClick={() => onNavigate(index - 1)}
-                className={classes.lightboxNavBtn}
-                aria-label="Previous"
-              >
-                <span className="material-symbols-outlined">arrow_back</span>
-              </ActionIcon>
-              <Text className={classes.lightboxNavLabel} size="sm">
-                {index + 1} / {items.length}
-              </Text>
-              <ActionIcon
-                variant="subtle"
-                size="lg"
-                disabled={!hasNext}
-                onClick={() => onNavigate(index + 1)}
-                className={classes.lightboxNavBtn}
-                aria-label="Next"
-              >
-                <span className="material-symbols-outlined">arrow_forward</span>
-              </ActionIcon>
-            </div>
-          </Stack>
-        </div>
-      </div>
-    </Modal>
-  );
-};
-
 // ── Main Section ──────────────────────────────────────────────────────────────
 
-const HobbiesSectionComponent = ({ data, evenSection = false }: HobbiesProps): React.JSX.Element => {
+const HobbiesSectionComponent = ({ data }: HobbiesProps): React.JSX.Element => {
   const { t } = useLanguage();
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
@@ -205,15 +90,8 @@ const HobbiesSectionComponent = ({ data, evenSection = false }: HobbiesProps): R
   const typedT = t as unknown as (key: ReturnType<typeof hobbyKey>) => string;
 
   return (
-    <Section id="hobbies" title={t('menu.hobbies')} evenSection={evenSection}>
-      <Box mb="xl">
-        <p className={classes.introText}>
-          {t('sections.hobbies.subtitle')}
-        </p>
-      </Box>
-
-      {/* Bento grid */}
-      <div className={classes.bentoGrid}>
+    <Section id="hobbies" title={t('menu.hobbies')} lead={t('sections.hobbies.subtitle')}>
+      <RevealGroup className={classes.bentoGrid} stagger={0.06}>
         {data.items.map((item) => (
           <BentoCard
             key={item.id}
@@ -222,17 +100,24 @@ const HobbiesSectionComponent = ({ data, evenSection = false }: HobbiesProps): R
             t={typedT}
           />
         ))}
-      </div>
+      </RevealGroup>
 
-      {/* Lightbox */}
       {lightbox && (
-        <HobbiesLightbox
-          state={lightbox}
-          items={data.items}
+        <Lightbox
+          image={lightbox.item.image}
+          imageAlt={typedT(hobbyKey(lightbox.item.id, 'title'))}
+          index={lightbox.index}
+          total={data.items.length}
           onClose={handleClose}
           onNavigate={handleNavigate}
-          t={typedT}
-        />
+        >
+          <div className={classes.lightboxMeta}>
+            <span className={`material-symbols-outlined ${classes.lightboxMetaIcon}`}>location_on</span>
+            <span className={classes.lightboxSubtitle}>{typedT(hobbyKey(lightbox.item.id, 'subtitle'))}</span>
+          </div>
+          <h2 className={classes.lightboxTitle}>{typedT(hobbyKey(lightbox.item.id, 'title'))}</h2>
+          <p className={classes.lightboxDesc}>{typedT(hobbyKey(lightbox.item.id, 'desc'))}</p>
+        </Lightbox>
       )}
     </Section>
   );

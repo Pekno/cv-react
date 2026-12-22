@@ -1,6 +1,6 @@
 # Projects Section
 
-This section showcases your personal or professional projects in an interactive carousel format, highlighting your portfolio of work with descriptions and relevant links.
+This section showcases your personal or professional projects as a tile grid, highlighting your portfolio of work with descriptions, technologies and relevant links.
 
 ## Component Structure
 
@@ -9,23 +9,19 @@ src/components/sections/Projects/
 ├── Projects.tsx                # Main component
 ├── Projects.module.css         # Styles
 ├── Projects.types.ts           # Type definitions
-├── README.md                   # This file
-└── components/                 # Sub-components
-    └── ProjectCarousel/        # Carousel display for projects
-└── hooks/                      # Custom hooks
-    └── useCarouselAutoplay.ts  # Hook for carousel autoplay functionality
+└── README.md                   # This file
 ```
 
 ## Features
 
-- Interactive carousel display of projects
-- Autoplay functionality with pause/resume controls
-- Project image showcase
-- Project descriptions and titles
-- Optional category labels
-- External links to live demos or source code
+- Tile grid: featured tiles span 4x2 on a 6-column grid, other tiles 2x1
+- If no project has `featured`, the first project is featured
+- Project image per tile (missing images fall back to a brand gradient)
+- Title, description, optional category, year and technology pills
+- Status badge: "Active", or "Archived" when `live: false`
+- One or several external links (live demo, source code, Docker Hub)
+- Cursor-following glow on tiles (`SpotlightCard`)
 - Responsive design for all device sizes
-- Keyboard navigation support
 
 ## Data Structure
 
@@ -40,9 +36,16 @@ The `Projects` section requires the following data structure:
       {
         id: string;          // Project ID matching translation key
         image: string;       // Path to project image
-        link?: string;       // Optional URL to project demo or repository
-        linkTextKey?: string; // Translation key for link text (e.g., "tryIt", "sourceCodeHere")
-        live?: boolean;      // Whether the project is actively maintained (default: true)
+        link?: string;       // Legacy single link (prefer `links`)
+        linkTextKey?: string; // Legacy label key for `link` (e.g., "tryIt", "sourceCodeHere")
+        links?: {            // Several links; takes precedence over `link` / `linkTextKey`
+          url: string;
+          labelKey: string;  // Key from `actions`; also picks the icon (sourceCodeHere → code, dockerHub → docker, others → arrow)
+        }[];
+        live?: boolean;      // false shows the "Archived" badge (default: true)
+        featured?: boolean;  // Large tile at the top of the grid
+        technologies?: TechItem[]; // { name, icon } with icon a Simple Icons slug
+        year?: string;       // Shown on the tile
       }
     ]
   }
@@ -62,17 +65,21 @@ sections: {
       [projectId: string]: {
         title: string;        // Project title
         desc: string;         // Project description
-        category?: string;    // Optional per-item category override
+        category?: string;    // Optional per-item category label
       }
     },
     actions: {
       tryIt: string;          // Text for "Try it" action links
       testIt: string;         // Text for "Test it" action links
       sourceCodeHere: string; // Text for "Source code" action links
-      // Any other action text keys
+      dockerHub: string;      // Text for "Docker Hub" action links
     },
     categories?: {            // Optional category labels
       [key: string]: string;
+    },
+    status?: {                // Optional badge labels (defaults: "Active" / "Archived")
+      active: string;
+      archived: string;
     }
   }
 }
@@ -90,8 +97,13 @@ sections: {
       {
         id: "projectA",
         image: "./src/assets/projects/projectA.webp",
-        link: "https://github.com/username/projectA",
-        linkTextKey: "sourceCodeHere"
+        featured: true,
+        year: "2024",
+        technologies: [{ name: "Node.js", icon: "nodedotjs" }],
+        links: [
+          { url: "https://demo-link-for-projecta.com", labelKey: "tryIt" },
+          { url: "https://github.com/username/projectA", labelKey: "sourceCodeHere" }
+        ]
       },
       {
         id: "projectB",
@@ -109,7 +121,7 @@ sections: {
         id: "projectD",
         image: "./src/assets/projects/projectD.webp",
         // No link for this project
-        live: false // Red dot, no longer maintained
+        live: false // Shows the "Archived" badge
       }
     ]
   }
@@ -163,34 +175,18 @@ export default createRegisteredSection<ProjectsProps>('projects', ProjectsSectio
 
 ## Implementation Details
 
-### Project Carousel
+### Tile Grid
 
-The component uses an Embla Carousel (via @mantine/carousel) to display projects in a responsive, swipeable interface:
-
-- Thumbnails are displayed at a consistent aspect ratio
-- Navigation controls are provided for previous/next slide
-- Autoplay functionality can be toggled by the user
-- Keyboard navigation is supported for accessibility
-
-### Custom Hook: useCarouselAutoplay
-
-The section employs a custom hook that manages autoplay functionality:
-
-```typescript
-const { isPlaying, toggleAutoplay } = useCarouselAutoplay(carouselRef, {
-  delay: 15000, // 15 seconds between slides
-  stopOnInteraction: true, // Pause when user interacts with carousel
-  initiallyActive: true, // Start with autoplay active
-});
-```
+Tiles are laid out on a 6-column CSS grid. Featured tiles (4x2) come first and alternate left/right; other tiles (2x1) follow. Details (description, technologies, links) are revealed on hover/focus.
 
 ### Link Handling
 
-The component dynamically renders appropriate link text based on the `linkTextKey` specified in the data:
+The component dynamically renders appropriate link text based on each link's `labelKey` (or the legacy `linkTextKey`):
 
 - `tryIt` for links to live demos
 - `testIt` for links to test environments
 - `sourceCodeHere` for links to repositories
+- `dockerHub` for Docker Hub images
 
 ### Helper Functions
 
@@ -200,29 +196,19 @@ The component dynamically renders appropriate link text based on the `linkTextKe
 
 ## Styling
 
-The component uses CSS modules for styling. The main styles are defined in `Projects.module.css`. Key styling features include:
-
-- Carousel controls with proper hover states
-- Responsive image containers
-- Link button styling
-- Intro text formatting
-
-The `ProjectCarousel` sub-component has its own styling for carousel-specific elements.
+The component uses CSS modules (`Projects.module.css`) and the shared `SpotlightCard` for the cursor-following glow.
 
 ## Accessibility Considerations
 
-- All carousel controls have proper ARIA labels
-- Keyboard navigation support (arrow keys)
-- Proper focus management for interactive elements
+- Links are real anchors, reachable by keyboard
 - Alt text for project images derived from project titles
-- Autoplay notification for screen readers
 
 ## Notes for Implementation
 
-1. Project images should have a consistent aspect ratio (16:9 recommended) for visual consistency in the carousel.
+1. Use `links` for new projects; the legacy `link` + `linkTextKey` pair still works but `links` wins when both are set.
 
-2. The `linkTextKey` should match one of the defined keys in the `actions` translation object.
+2. Each `labelKey` must match a key in the `actions` translation object.
 
-3. The autoplay feature is set to 15 seconds by default but can be customized in the `useCarouselAutoplay` hook.
+3. Project images should have a consistent aspect ratio; a missing image falls back to a brand gradient.
 
-4. The `categories` translation object and per-item `category` field are optional and can be omitted if not needed.
+4. The `categories` translation object, per-item `category` and `status` labels are optional and can be omitted.

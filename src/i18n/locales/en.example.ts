@@ -27,6 +27,7 @@ const en: Translations = {
     skills: "Skills",
     education: "Education & Languages",
     experiences: "Experiences",
+    initiatives: "AI Initiatives",
     projects: "Projects",
     hobbies: "Hobbies",
   },
@@ -34,6 +35,7 @@ const en: Translations = {
     about: {
       jobTitle: "Software Engineer",
       jobTitleHighlight: "Full Stack",
+      tagline: "I build reliable products end to end — from database schema to pixel-perfect UI.",
       experienceYears: "YEARS OF",
       experienceLabel: "EXPERIENCE",
       summary:
@@ -41,6 +43,7 @@ const en: Translations = {
       downloadResume: "Download Curriculum Vitae",
       stackFocusLabel: "Stack Focus",
       locationLabel: "Location",
+      workMode: "Remote",
       availabilityLabel: "Availability",
       openForCollaboration: "Open for Collaboration",
     },
@@ -192,9 +195,17 @@ const en: Translations = {
       },
     },
     experiences: {
+      showMore: "Show more",
+      showLess: "Show less",
+      workModes: { remote: "Remote", onsite: "On site" },
       companies: {
         TechInnovate: {
           jobTitle: "Senior Full Stack Developer",
+          highlights: [
+            "Led a team of 5 developers on an ERP SaaS platform",
+            "40% more efficient client operations",
+            "Release cycle cut from weeks to days with CI/CD",
+          ],
           contexts: [
             "Leading a team of 5 developers in building a cloud-based SaaS platform for enterprise resource planning, resulting in 40% increased efficiency for client operations",
             "Architecting and implementing microservices infrastructure using Node.js, Express, and MongoDB with containerization via Docker and orchestration with Kubernetes",
@@ -223,15 +234,33 @@ const en: Translations = {
         },
       },
     },
+    initiatives: {
+      intro: "AI work I started on my own, outside a job description.",
+      actions: { github: "View on GitHub", npm: "View on npm" },
+      items: {
+        mcpServer: {
+          kind: "Open source",
+          title: "MCP server for code reviews",
+          desc: "A Model Context Protocol server that gives AI assistants the context of a pull request, published on npm.",
+        },
+        reviewGuidelines: {
+          kind: "Internal",
+          title: "AI code-review guidelines",
+          desc: "Review rules and prompts for AI assistants, adopted by several product teams.",
+        },
+      },
+    },
     projects: {
       intro:
         "Beyond my professional work, I enjoy developing personal projects that allow me to explore new technologies and solve interesting problems. Here are some highlights from my portfolio:",
       items: {
         healthTracker: {
+          category: "Mobile app",
           title: "Health & Fitness Tracker",
           desc: "A mobile-first web application for tracking workouts, nutrition, and health metrics. Built with React Native, Express.js, and MongoDB. Features include customizable workout plans, nutritional analysis, and progress visualization.",
         },
         cryptoDashboard: {
+          category: "Web app",
           title: "Cryptocurrency Dashboard",
           desc: "Real-time cryptocurrency monitoring dashboard with portfolio tracking, price alerts, and historical data analysis. Uses React, Node.js, and integrates with multiple cryptocurrency APIs.",
         },
@@ -258,6 +287,12 @@ const en: Translations = {
         sourceCodeHere: "View source code",
         dockerHub: "View on Docker Hub",
       },
+      status: {
+        active: "Active",
+        archived: "Archived",
+      },
+      showMore: "Show {{count}} more projects",
+      showLess: "Show fewer projects",
     },
     hobbies: {
       subtitle:
