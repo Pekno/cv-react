@@ -11,6 +11,7 @@ import {
   IconBrandMedium,
   IconBrandStackoverflow,
   IconWorld,
+  IconMail,
   IconLink
 } from '@tabler/icons-react';
 import { SocialPlatform } from '../../../types/profile-data.types';
@@ -41,6 +42,8 @@ export const getSocialIcon = (type: SocialPlatform): React.ElementType => {
       return IconBrandStackoverflow;
     case 'website':
       return IconWorld;
+    case 'email':
+      return IconMail;
     default:
       return IconLink;
   }

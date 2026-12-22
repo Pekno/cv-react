@@ -142,7 +142,7 @@ Images go in `src/assets/` and are imported, so the build fingerprints them. Pro
 
 ### 2. Translations
 
-Text lives in `src/i18n/locales/en.ts` and `fr.ts`, one key per item in your data.
+Text lives in `src/i18n/locales/en.ts` and `fr.ts`, one key per item in your data. Tech pill names can differ per language too, with `global.techNames` (for example `"AI agents": "Agents IA"`).
 
 ```typescript
 sections: {

@@ -44,6 +44,7 @@ The `Projects` section requires the following data structure:
         }[];
         live?: boolean;      // false shows the "Archived" badge (default: true)
         featured?: boolean;  // Large tile at the top of the grid
+        wide?: boolean;      // Non-featured tile spanning the full row (fills a gap at the end)
         technologies?: TechItem[]; // { name, icon } with icon a Simple Icons slug
         year?: string;       // Shown on the tile
       }

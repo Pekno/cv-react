@@ -20,6 +20,10 @@
   grid-column: 3 / -1;
 }
 
+.wide {
+  grid-column: 1 / -1;
+}
+
 /* ── Card ─────────────────────────────────────────────── */
 
 .card {
@@ -342,7 +346,8 @@
     grid-row: auto;
   }
 
-  .featured {
+  .featured,
+  .wide {
     grid-column: 1 / -1;
   }
 

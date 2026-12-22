@@ -361,6 +361,13 @@
 
 /* ── Responsive ───────────────────────────────────────── */
 
+/* Two columns but narrow margins: a full overhang would leave the viewport */
+@media (max-width: $mantine-breakpoint-lg) {
+  .floatInfo {
+    right: -0.5rem;
+  }
+}
+
 @media (max-width: $mantine-breakpoint-md) {
   .layout {
     grid-template-columns: 1fr;

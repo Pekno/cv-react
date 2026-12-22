@@ -64,4 +64,18 @@ i18n
     },
   });
 
+// Each language is prerendered with its own <title> and lang; a switch in the app must update them too
+const syncHead = (): void => {
+  const lng = i18n.resolvedLanguage ?? i18n.language;
+  if (!lng) return;
+  document.documentElement.lang = lng;
+  const about = i18n.getResource(lng, "translation", "sections.about") as
+    | { jobTitle?: string; jobTitleHighlight?: string }
+    | undefined;
+  const role = `${about?.jobTitle ?? ""} ${about?.jobTitleHighlight ?? ""}`.trim();
+  document.title = role ? `${profileData.meta.name} | ${role}` : profileData.meta.name;
+};
+i18n.on("languageChanged", syncHead);
+syncHead();
+
 export default i18n;

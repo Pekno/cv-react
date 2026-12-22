@@ -77,7 +77,8 @@ export type SocialPlatform =
   | "behance"
   | "medium"
   | "stackoverflow"
-  | "website"; // for personal websites
+  | "website" // for personal websites
+  | "email"; // url as "mailto:you@example.com"
 
 export interface SocialLink {
   type: SocialPlatform;

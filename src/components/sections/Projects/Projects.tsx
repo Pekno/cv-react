@@ -59,7 +59,9 @@ const ProjectsSectionComponent = ({ data }: ProjectsProps): React.JSX.Element =>
             ? featuredCount++ % 2 === 0
               ? classes.featured
               : `${classes.featured} ${classes.featuredRight}`
-            : classes.tile;
+            : project.wide
+              ? `${classes.tile} ${classes.wide}`
+              : classes.tile;
 
           return (
             <RevealItem

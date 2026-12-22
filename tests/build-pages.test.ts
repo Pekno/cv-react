@@ -286,6 +286,11 @@ describe("English page JSON-LD structured data", () => {
     expect(Array.isArray(jsonLd["sameAs"])).toBe(true);
     expect((jsonLd["sameAs"] as string[]).length).toBeGreaterThan(0);
   });
+
+  it("puts a mailto: social in email, not in sameAs", () => {
+    expect(jsonLd["email"]).toBe("alex.morgan@example.com");
+    expect((jsonLd["sameAs"] as string[]).some((u) => u.startsWith("mailto:"))).toBe(false);
+  });
 });
 
 // ---------------------------------------------------------------------------

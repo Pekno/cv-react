@@ -27,6 +27,7 @@ const socialLabels: Record<string, string> = {
   medium: 'Medium',
   stackoverflow: 'Stack Overflow',
   website: 'Website',
+  email: 'Email',
 };
 
 /** Whole years since the earliest job start. */
@@ -174,7 +175,7 @@ const AboutSectionComponent = ({ data, meta }: AboutProps): React.ReactElement =
                   <a
                     key={social.type}
                     href={social.url}
-                    target="_blank"
+                    target={social.url.startsWith('mailto:') ? undefined : '_blank'}
                     rel="noopener noreferrer"
                     className={classes.socialButton}
                     aria-label={label}

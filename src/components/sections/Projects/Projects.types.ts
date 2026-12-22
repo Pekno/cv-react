@@ -19,6 +19,8 @@ export interface ProjectItem {
   live?: boolean; // Whether the project is still actively maintained (default: true)
   /** Shown as a large tile at the top of the grid. */
   featured?: boolean;
+  /** Non-featured tile spanning the full row, e.g. a last project that would otherwise sit alone. */
+  wide?: boolean;
   technologies?: TechItem[];
   year?: string;
 }

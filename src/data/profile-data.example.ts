@@ -53,6 +53,10 @@ export const profileData: ProfileData = {
         type: "website",
         url: "https://alexmorgan.dev",
       },
+      {
+        type: "email",
+        url: "mailto:alex.morgan@example.com",
+      },
     ],
     lookingForWork: true,
   },

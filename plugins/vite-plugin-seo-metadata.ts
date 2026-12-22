@@ -136,8 +136,12 @@ function buildJsonLd(
     jsonLd["image"] = `${siteUrl.replace(/\/[a-z]{2}\/?$/, "")}/${OG_IMAGE_FILENAME}`;
   }
 
-  if (socialUrls.length > 0) {
-    jsonLd["sameAs"] = socialUrls;
+  // A mailto: link is the person's email, not another profile of them
+  const email = socialUrls.find((u) => u.startsWith("mailto:"));
+  if (email) jsonLd["email"] = email.slice("mailto:".length);
+  const profiles = socialUrls.filter((u) => u !== email);
+  if (profiles.length > 0) {
+    jsonLd["sameAs"] = profiles;
   }
 
   return jsonLd;

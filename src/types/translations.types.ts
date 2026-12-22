@@ -16,6 +16,8 @@ export interface GlobalTranslations {
   };
   lookingForWork: string;
   present: string;
+  /** Optional per-language names for tech pills, keyed by the name in the profile data (e.g. "AI agents": "Agents IA"). */
+  techNames?: Record<string, string>;
 }
 
 // Theme translations

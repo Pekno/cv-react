@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import {
   SiTypescript,
@@ -148,6 +149,9 @@ interface TechPillProps {
 }
 
 const TechPill = ({ item }: TechPillProps): React.ReactElement => {
+  const { i18n } = useTranslation();
+  // Current language only: t() would fall back to the default language's names
+  const names = (i18n.getResource(i18n.resolvedLanguage ?? i18n.language, 'translation', 'global.techNames') ?? {}) as Record<string, string>;
   const IconComp = getTechIcon(item.icon);
   return (
     <div className={classes.techPill}>
@@ -156,7 +160,7 @@ const TechPill = ({ item }: TechPillProps): React.ReactElement => {
           <IconComp size={12} color="currentColor" />
         </span>
       )}
-      <span className={classes.techPillName}>{item.name}</span>
+      <span className={classes.techPillName}>{names[item.name] ?? item.name}</span>
     </div>
   );
 };
