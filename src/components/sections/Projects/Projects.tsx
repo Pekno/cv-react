@@ -62,7 +62,12 @@ const ProjectsSectionComponent = ({ data }: ProjectsProps): React.JSX.Element =>
             : classes.tile;
 
           return (
-            <RevealItem key={project.id} className={tileClass}>
+            <RevealItem
+              key={project.id}
+              className={tileClass}
+              // Tiles added by "show more" mount after the group's one-time reveal, so they animate in themselves
+              {...(index >= INITIAL_VISIBLE && { initial: 'hidden', animate: 'visible' })}
+            >
               <SpotlightCard
                 className={classes.card}
                 data-featured={project.featured || undefined}
