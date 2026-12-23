@@ -99,7 +99,7 @@ const ExperienceCard = ({ exp, expanded, instant, continued, onToggle }: CardPro
             <div>
               <h3 className={classes.jobTitle}>{t(experienceKey(exp.id, 'jobTitle'))}</h3>
               <span className={classes.company}>
-                {exp.companyName}
+                {t(experienceKey(exp.id, 'companyName'), { defaultValue: exp.companyName })}
                 {isCurrent && <span className={classes.currentBadge}>{t('global.present' as TranslationKey)}</span>}
                 {workMode && (
                   <span className={classes.modeBadge}>

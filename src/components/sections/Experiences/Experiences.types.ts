@@ -26,6 +26,8 @@ export interface ExperiencesProps extends SectionProps<ExperiencesData> {}
 // Define translations for this section with array-based structure
 export interface ExperiencesCompanyTranslations {
   jobTitle: string;
+  /** Optional displayed company name, e.g. "Acme (acquired by Globex)". Set it in every language: a missing one falls back to the default language. */
+  companyName?: string;
   contexts: string[];
   /** Optional headline wins (2–3 short lines), shown even when the card is collapsed. */
   highlights?: string[];

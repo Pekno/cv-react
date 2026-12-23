@@ -75,6 +75,7 @@ sections: {
         jobTitle: string;           // Your job title at this company
         contexts: string[];         // Array of job responsibilities/contexts
         highlights?: string[]; // Optional headline wins, 2–3 short lines (e.g. "Cut build time by 40%")
+        companyName?: string;  // Optional displayed name, e.g. "Acme (acquired by Globex)"; set it in every language
       }
     },
     showMore?: string;              // Optional toggle labels (English defaults otherwise)
